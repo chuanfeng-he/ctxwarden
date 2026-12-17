@@ -7,6 +7,8 @@
 *一站式守护 **OpenAI Codex**、**Claude Code**、**Cursor**、**Windsurf**、**GitHub Copilot** 与 **MCP** 工作区 —— 20 毫秒级扫描、100% 离线运行、零第三方运行时依赖。*
 
 [![ctxwarden score](assets/badge.svg)](docs/RULES.md)
+[![CI](https://github.com/chuanfeng-he/ctxwarden/actions/workflows/ci.yml/badge.svg)](https://github.com/chuanfeng-he/ctxwarden/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/chuanfeng-he/ctxwarden?color=0ea5e9)](https://github.com/chuanfeng-he/ctxwarden/releases)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776ab.svg)](pyproject.toml)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0%20(stdlib)-10b981.svg)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)

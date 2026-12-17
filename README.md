@@ -7,9 +7,10 @@
 *Protect **OpenAI Codex**, **Claude Code**, **Cursor**, **Windsurf**, **GitHub Copilot**, and **MCP** workspaces — in under 20 ms, 100% offline, with zero runtime dependencies.*
 
 [![ctxwarden score](assets/badge.svg)](docs/RULES.md)
+[![CI](https://github.com/chuanfeng-he/ctxwarden/actions/workflows/ci.yml/badge.svg)](https://github.com/chuanfeng-he/ctxwarden/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/chuanfeng-he/ctxwarden?color=0ea5e9)](https://github.com/chuanfeng-he/ctxwarden/releases)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776ab.svg)](pyproject.toml)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0%20(stdlib)-10b981.svg)](pyproject.toml)
-[![SARIF 2.1.0](https://img.shields.io/badge/output-SARIF%202.1.0%20%7C%20HTML%20%7C%20JSON-0ea5e9.svg)](docs/CODEX_CI_INTEGRATION.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 [**English**](README.md) · [**简体中文**](README.zh-CN.md) · [**Rule Catalog**](docs/RULES.md) · [**Codex CI Guide**](docs/CODEX_CI_INTEGRATION.md)
