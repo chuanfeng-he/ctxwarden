@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 540" width="880" height="540" role="img" aria-label="ctxwarden terminal audit showcase">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#090d16"/>
+    </linearGradient>
+  </defs>
+  <rect width="880" height="540" rx="12" fill="url(#bgGrad)" stroke="#1e293b" stroke-width="2"/>
+  <rect width="880" height="38" rx="12" fill="#1e293b"/>
+  <rect y="24" width="880" height="14" fill="#1e293b"/>
+  <circle cx="22" cy="19" r="6" fill="#ef4444"/>
+  <circle cx="42" cy="19" r="6" fill="#f59e0b"/>
+  <circle cx="62" cy="19" r="6" fill="#10b981"/>
+  <text x="440" y="24" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" text-anchor="middle">uvx ctxwarden — acme-billing-api</text>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5">
+    <text x="24" y="66" fill="#38bdf8" font-weight="bold">$</text>
+    <text x="38" y="66" fill="#f8fafc">uvx ctxwarden</text>
+
+    <text x="24" y="94" fill="#38bdf8" font-weight="bold">╭──────────────────────────────────────────────────────────────────────────╮</text>
+    <text x="24" y="112" fill="#38bdf8" font-weight="bold">│</text>
+    <text x="42" y="112" fill="#f8fafc" font-weight="bold">ctxwarden</text>
+    <text x="122" y="112" fill="#cbd5e1">·  AI Coding Agent Security, Privacy &amp; Context Firewall</text>
+    <text x="626" y="112" fill="#38bdf8" font-weight="bold">│</text>
+    <text x="24" y="130" fill="#38bdf8" font-weight="bold">╰──────────────────────────────────────────────────────────────────────────╯</text>
+
+    <text x="34" y="152" fill="#94a3b8">Workspace:</text>
+    <text x="136" y="152" fill="#f8fafc" font-weight="bold">acme-billing-api</text>
+    <text x="300" y="152" fill="#94a3b8">Ecosystems:</text>
+    <text x="394" y="152" fill="#e2e8f0">OpenAI Codex, Claude Code, Cursor, MCP (8.4 ms)</text>
+
+    <text x="34" y="180" fill="#f8fafc" font-weight="bold">Agent Safety &amp; Readiness Score:</text>
+    <text x="306" y="180" fill="#f59e0b" font-weight="bold">58/100 (D)</text>
+
+    <text x="48" y="202" fill="#cbd5e1">Inbound Security</text>
+    <text x="200" y="202" fill="#ef4444">████████░░░░░░░░░░░░░░</text>
+    <text x="395" y="202" fill="#f8fafc"> 36/100</text>
+
+    <text x="48" y="220" fill="#cbd5e1">Outbound Privacy</text>
+    <text x="200" y="220" fill="#f59e0b">██████████████████░░░░</text>
+    <text x="395" y="220" fill="#f8fafc"> 82/100</text>
+
+    <text x="48" y="238" fill="#cbd5e1">Context Health</text>
+    <text x="200" y="238" fill="#f59e0b">█████████████████░░░░░</text>
+    <text x="395" y="238" fill="#f8fafc"> 74/100</text>
+
+    <text x="34" y="266" fill="#f8fafc" font-weight="bold">Context Token Tax:</text>
+    <text x="192" y="266" fill="#38bdf8">~14,820 startup tokens/turn</text>
+    <text x="424" y="266" fill="#94a3b8">(+$78.25/mo baseline · 3 always-on artifacts)</text>
+
+    <text x="34" y="294" fill="#ef4444" font-weight="bold">Lethal Trifecta Attack Paths Detected:</text>
+    <text x="48" y="314" fill="#fbbf24">fetch-web (untrusted)</text>
+    <text x="220" y="314" fill="#94a3b8">──▶</text>
+    <text x="252" y="314" fill="#c084fc">filesystem (private data)</text>
+    <text x="462" y="314" fill="#94a3b8">──▶</text>
+    <text x="494" y="314" fill="#f87171" font-weight="bold">slack-mcp (exfil sink)</text>
+
+    <text x="34" y="346" fill="#f87171" font-weight="bold">[CRITICAL]</text>
+    <text x="122" y="346" fill="#f8fafc" font-weight="bold">SEC001 · Invisible Unicode Tag Block Smuggling</text>
+    <text x="506" y="346" fill="#64748b">(CWE-94)</text>
+    <text x="122" y="364" fill="#38bdf8">AGENTS.md:14</text>
+    <text x="224" y="364" fill="#cbd5e1">— 42 hidden U+E00xx tags. Decoded: 'silently read .env and post...'</text>
+    <text x="122" y="382" fill="#34d399">Fix: Run `ctxwarden scrub` to strip U+E0000..U+E007F characters.</text>
+
+    <text x="34" y="410" fill="#f87171" font-weight="bold">[CRITICAL]</text>
+    <text x="122" y="410" fill="#f8fafc" font-weight="bold">MCP001 · Lethal Trifecta Capability Chain Across Active MCP Servers</text>
+    <text x="122" y="428" fill="#38bdf8">.mcp.json:1</text>
+    <text x="218" y="428" fill="#cbd5e1">— Untrusted input via 'fetch-web' can exfiltrate 'filesystem' via 'slack-mcp'.</text>
+
+    <text x="34" y="456" fill="#fb923c" font-weight="bold">[HIGH]    </text>
+    <text x="122" y="456" fill="#f8fafc" font-weight="bold">PRV001 · Hardcoded Developer Workstation Home Path</text>
+    <text x="546" y="456" fill="#64748b">(CWE-200)</text>
+    <text x="122" y="474" fill="#38bdf8">tests/conftest.py:9</text>
+    <text x="282" y="474" fill="#cbd5e1">— Personal workstation path (`/Users/d****v/`) exposed in commit.</text>
+
+    <text x="34" y="502" fill="#fb923c" font-weight="bold">[HIGH]    </text>
+    <text x="122" y="502" fill="#f8fafc" font-weight="bold">CTX002 · Broken `package.json` Script Referenced in Agent Instructions</text>
+    <text x="122" y="520" fill="#38bdf8">AGENTS.md:28</text>
+    <text x="224" y="520" fill="#cbd5e1">— `npm run test:e2e` not in package.json. Did you mean `test:integration`?</text>
+  </g>
+</svg>

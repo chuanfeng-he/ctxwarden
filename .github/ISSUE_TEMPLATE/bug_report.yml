@@ -1,0 +1,25 @@
+name: Bug / False Positive Report
+description: Report a detection bug, false positive, or parser issue in ctxwarden
+labels: ["bug"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: ctxwarden & Python version
+      placeholder: "ctxwarden 0.1.0, Python 3.12.4, Linux"
+    validations:
+      required: true
+  - type: input
+    id: rule_id
+    attributes:
+      label: Affected Rule ID (if applicable)
+      placeholder: "e.g., MCP001, SEC004, PRV001, CTX001"
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal Sanitized Reproduction
+      description: Please DO NOT paste real credentials, workstation usernames, or private paths.
+      placeholder: |
+        Steps or minimal synthetic snippet to reproduce...
+    validations:
+      required: true

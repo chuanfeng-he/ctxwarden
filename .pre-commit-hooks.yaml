@@ -1,0 +1,13 @@
+- id: ctxwarden-check
+  name: ctxwarden full bidirectional audit
+  description: Audit repository for inbound AI agent traps, MCP lethal trifectas, context rot, and outbound privacy/secret leaks.
+  entry: ctxwarden check --fail-on high
+  language: python
+  pass_filenames: false
+
+- id: ctxwarden-outbound
+  name: ctxwarden outbound privacy & secret airlock
+  description: Prevent AI coding agents from committing local OS usernames, workstation paths, internal IPs, or credentials.
+  entry: ctxwarden outbound --fail-on medium
+  language: python
+  pass_filenames: false

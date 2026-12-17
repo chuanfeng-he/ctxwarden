@@ -1,0 +1,22 @@
+name: New Detection Rule Proposal
+description: Propose a new inbound security, MCP capability, outbound privacy, or context-rot rule
+labels: ["enhancement", "rules"]
+body:
+  - type: dropdown
+    id: direction
+    attributes:
+      label: Rule Boundary
+      options:
+        - Inbound Security (Prompt injection, Hooks, IDE auto-exec)
+        - MCP Capability & Supply Chain
+        - Outbound Privacy & Secret Leak
+        - Context Health (Grounding, Drift, Token Budget)
+    validations:
+      required: true
+  - type: textarea
+    id: threat
+    attributes:
+      label: Threat / Failure Mode & Example Pattern
+      description: Describe the attack vector or agent failure mode and provide a safe synthetic example.
+    validations:
+      required: true

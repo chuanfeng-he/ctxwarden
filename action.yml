@@ -1,0 +1,83 @@
+name: "ctxwarden — AI Coding Agent Security, Privacy & Context Audit"
+description: "Audit AGENTS.md, CLAUDE.md, Cursor rules, Skills, MCP configs, and outbound commits for prompt injection, Lethal Trifectas, context rot, and PII leaks."
+branding:
+  icon: "shield"
+  color: "blue"
+
+inputs:
+  path:
+    description: "Target repository directory to scan."
+    required: false
+    default: "."
+  mode:
+    description: "Scan mode: 'check' (all pillars), 'inbound' (security + MCP), 'outbound' (privacy + secrets), or 'budget' (context rot & tokens)."
+    required: false
+    default: "check"
+  fail-on:
+    description: "Minimum severity that fails the CI step (critical, high, medium, low, none)."
+    required: false
+    default: "high"
+  sarif-file:
+    description: "Optional output path for OASIS SARIF v2.1.0 report (for GitHub Code Scanning)."
+    required: false
+    default: ""
+  scan-git-history:
+    description: "Scan recent git commit metadata and diffs for email/path leaks ('true' or 'false')."
+    required: false
+    default: "true"
+
+outputs:
+  score:
+    description: "Overall Agent Readiness & Safety score (0-100)."
+    value: ${{ steps.run-ctxwarden.outputs.score }}
+  grade:
+    description: "Letter grade (A+, A, B, C, D, F)."
+    value: ${{ steps.run-ctxwarden.outputs.grade }}
+  findings-count:
+    description: "Total number of findings reported."
+    value: ${{ steps.run-ctxwarden.outputs.findings_count }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+
+    - name: Install ctxwarden
+      shell: bash
+      run: |
+        python -m pip install --upgrade pip
+        python -m pip install "${{ github.action_path }}"
+
+    - name: Execute ctxwarden audit
+      id: run-ctxwarden
+      shell: bash
+      env:
+        INPUT_PATH: ${{ inputs.path }}
+        INPUT_MODE: ${{ inputs.mode }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        INPUT_SARIF_FILE: ${{ inputs.sarif-file }}
+        INPUT_GIT_HISTORY: ${{ inputs.scan-git-history }}
+      run: |
+        set -euo pipefail
+        EXTRA_ARGS=()
+        if [ "${INPUT_GIT_HISTORY}" = "true" ]; then
+          EXTRA_ARGS+=("--git-history")
+        fi
+        if [ -n "${INPUT_SARIF_FILE}" ]; then
+          ctxwarden "${INPUT_MODE}" "${INPUT_PATH}" --format sarif --output "${INPUT_SARIF_FILE}" --fail-on none "${EXTRA_ARGS[@]}"
+        fi
+        JSON_TMP="$(mktemp)"
+        ctxwarden "${INPUT_MODE}" "${INPUT_PATH}" --format json --output "${JSON_TMP}" --fail-on none "${EXTRA_ARGS[@]}"
+        python - "${JSON_TMP}" >> "${GITHUB_OUTPUT}" <<'PY'
+        import json, sys
+        with open(sys.argv[1], encoding="utf-8") as fh:
+            data = json.load(fh)
+        print(f"score={data['scorecard']['overall']}")
+        print(f"grade={data['scorecard']['grade']}")
+        print(f"findings_count={len(data['findings'])}")
+        PY
+        rm -f "${JSON_TMP}"
+        ctxwarden "${INPUT_MODE}" "${INPUT_PATH}" --fail-on "${INPUT_FAIL_ON}" "${EXTRA_ARGS[@]}"
