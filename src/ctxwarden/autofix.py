@@ -9,6 +9,7 @@ from pathlib import Path
 from ctxwarden.parsers.jsonc import loads_jsonc
 from ctxwarden.parsers.toml_loader import loads_toml
 
+
 def _is_scrub_codepoint(cp: int) -> bool:
     return (0xE0000 <= cp <= 0xE007F) or cp in {
         0x202A,

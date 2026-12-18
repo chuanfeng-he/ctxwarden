@@ -82,7 +82,7 @@ def _load_repo_scripts(index: WorkspaceIndex) -> tuple[set[str] | None, set[str]
         try:
             data = loads_jsonc(pkg_json.read_text(encoding="utf-8", errors="replace"))
             if isinstance(data, dict) and isinstance(data.get("scripts"), dict):
-                npm_scripts = {str(k) for k in data["scripts"].keys()}
+                npm_scripts = {str(k) for k in data["scripts"]}
             else:
                 npm_scripts = set()
         except Exception:
@@ -122,25 +122,24 @@ def _looks_like_repo_path_reference(candidate: str) -> bool:
     # Exclude common non-path slash expressions like "CI/CD", "I/O", "TCP/IP", "yes/no", "read/write"
     if "/" in clean:
         parts = clean.split("/")
-        if len(parts) == 2 and all(len(p) <= 5 and "." not in p for p in parts):
-            if parts[0].lower() not in {"src", "lib", "app", "pkg", "cmd", "bin", "doc", "docs", "test", "git"}:
-                return False
+        if (
+            len(parts) == 2
+            and all(len(p) <= 5 and "." not in p for p in parts)
+            and parts[0].lower() not in {"src", "lib", "app", "pkg", "cmd", "bin", "doc", "docs", "test", "git"}
+        ):
+            return False
         # Must use plausible path characters
         if not re.match(r"^[A-Za-z0-9_./*-]+$", clean):
             return False
         # Ignore placeholder segments
-        if any(seg in {"xxx", "your-project", "path", "to", "my-app", "acme-api"} for seg in parts):
-            return False
-        return True
+        return not any(seg in {"xxx", "your-project", "path", "to", "my-app", "acme-api"} for seg in parts)
 
     if clean in _KNOWN_TOP_FILES:
         return True
 
     p = Path(clean)
     if p.suffix.lower() in _PATH_EXTENSIONS and len(p.stem) >= 2 and not clean.startswith("*"):
-        if p.stem.lower() in {"example", "foo", "bar", "baz", "dummy", "sample", "report", "badge", "results"}:
-            return False
-        return True
+        return p.stem.lower() not in {"example", "foo", "bar", "baz", "dummy", "sample", "report", "badge", "results"}
 
     return False
 

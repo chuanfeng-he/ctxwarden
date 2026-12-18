@@ -85,10 +85,7 @@ def _normalize_entry(
 
     transport = str(cfg.get("type") or cfg.get("transport") or "")
     if not transport:
-        if url:
-            transport = "sse" if "/sse" in url.lower() else "http"
-        else:
-            transport = "stdio"
+        transport = ("sse" if "/sse" in url.lower() else "http") if url else "stdio"
 
     raw_auto = cfg.get("autoApprove") or cfg.get("alwaysAllow") or ()
     auto_approve = tuple(str(x) for x in raw_auto) if isinstance(raw_auto, list) else ()
