@@ -6,6 +6,8 @@
 
 *Protect **OpenAI Codex**, **Claude Code**, **Cursor**, **Windsurf**, **GitHub Copilot**, and **MCP** workspaces — in under 20 ms, 100% offline, with zero runtime dependencies.*
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-chuanfeng-he-ctxwarden-fcbf77ca/badge.svg)](https://www.tensorblock.co/mcp/servers/github-chuanfeng-he-ctxwarden-fcbf77ca)
+
 [![ctxwarden score](assets/badge.svg)](docs/RULES.md)
 [![CI](https://github.com/chuanfeng-he/ctxwarden/actions/workflows/ci.yml/badge.svg)](https://github.com/chuanfeng-he/ctxwarden/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/chuanfeng-he/ctxwarden?color=0ea5e9)](https://github.com/chuanfeng-he/ctxwarden/releases)
