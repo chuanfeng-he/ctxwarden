@@ -6,6 +6,8 @@
 
 *一站式守护 **OpenAI Codex**、**Claude Code**、**Cursor**、**Windsurf**、**GitHub Copilot** 与 **MCP** 工作区 —— 20 毫秒级扫描、100% 离线运行、零第三方运行时依赖。*
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-chuanfeng-he-ctxwarden-fcbf77ca/badge.svg)](https://www.tensorblock.co/mcp/servers/github-chuanfeng-he-ctxwarden-fcbf77ca)
+
 [![ctxwarden score](assets/badge.svg)](docs/RULES.md)
 [![CI](https://github.com/chuanfeng-he/ctxwarden/actions/workflows/ci.yml/badge.svg)](https://github.com/chuanfeng-he/ctxwarden/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/chuanfeng-he/ctxwarden?color=0ea5e9)](https://github.com/chuanfeng-he/ctxwarden/releases)
