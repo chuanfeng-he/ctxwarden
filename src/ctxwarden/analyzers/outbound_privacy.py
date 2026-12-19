@@ -375,6 +375,16 @@ def analyze_outbound_privacy(
     return findings
 
 
+def _is_safe_git_email(local_part: str, domain: str) -> bool:
+    if domain in _SAFE_EMAIL_DOMAINS:
+        return True
+    if domain.endswith((".noreply.github.com", ".noreply.gitlab.com")):
+        return True
+    if local_part in {"noreply", "no-reply", "actions"} and domain in {"github.com", "gitlab.com"}:
+        return True
+    return "[bot]" in local_part
+
+
 def _audit_git_history(
     repo_root: Path,
     user_re: re.Pattern[str] | None,
@@ -395,6 +405,34 @@ def _audit_git_history(
     if proc.returncode != 0 or not proc.stdout.strip():
         return findings
 
+    remote_commits: set[str] = set()
+    try:
+        rem_proc = subprocess.run(
+            ["git", "-C", str(repo_root), "log", "--remotes", "-n", "200", "--format=%h"],
+            capture_output=True,
+            text=True,
+            timeout=5,
+            check=False,
+        )
+        if rem_proc.returncode == 0 and rem_proc.stdout.strip():
+            remote_commits = {h.strip() for h in rem_proc.stdout.splitlines() if h.strip()}
+    except Exception:
+        remote_commits = set()
+
+    local_configured_email = ""
+    try:
+        cfg_proc = subprocess.run(
+            ["git", "-C", str(repo_root), "config", "--get", "user.email"],
+            capture_output=True,
+            text=True,
+            timeout=3,
+            check=False,
+        )
+        if cfg_proc.returncode == 0:
+            local_configured_email = cfg_proc.stdout.strip().lower()
+    except Exception:
+        local_configured_email = ""
+
     flagged_emails: set[str] = set()
     flagged_user_in_git = False
 
@@ -407,11 +445,17 @@ def _audit_git_history(
         for email in (ae.strip(), ce.strip()):
             if "@" not in email:
                 continue
-            local_part, _, domain = email.lower().partition("@")
-            if domain in _SAFE_EMAIL_DOMAINS or domain.endswith(".noreply.github.com"):
+            email_low = email.lower()
+            local_part, _, domain = email_low.partition("@")
+            if _is_safe_git_email(local_part, domain):
                 continue
-            if email.lower() not in flagged_emails:
-                flagged_emails.add(email.lower())
+            is_unpushed_or_own = (short_hash not in remote_commits) or (
+                bool(local_configured_email) and email_low == local_configured_email
+            )
+            if not is_unpushed_or_own:
+                continue
+            if email_low not in flagged_emails:
+                flagged_emails.add(email_low)
                 masked_email = f"{_mask_identifier(local_part)}@{_mask_identifier(domain.split('.')[0])}.{domain.split('.')[-1]}"
                 findings.append(
                     Finding(

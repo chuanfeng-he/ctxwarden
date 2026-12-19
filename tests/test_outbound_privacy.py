@@ -111,3 +111,52 @@ def test_volatile_self_env_check_redacts_current_username_and_allows_docker_inte
     assert synthetic_user not in prv006[0].snippet
     assert [f for f in report.findings if f.rule_id == "PRV003"] == []
 
+
+def test_git_commit_history_allows_platform_web_noreply_and_merged_remote_contributors(
+    tmp_path: Path,
+) -> None:
+    (tmp_path / "AGENTS.md").write_text("# Multi-Contributor OSS\n", encoding="utf-8")
+    subprocess.run(["git", "-C", str(tmp_path), "init"], check=True, capture_output=True)
+    # 1. External contributor commit already present on origin/main
+    subprocess.run(["git", "-C", str(tmp_path), "config", "user.name", "ext-contributor"], check=True)
+    subprocess.run(["git", "-C", str(tmp_path), "config", "user.email", "contrib@external-dev.org"], check=True)
+    subprocess.run(["git", "-C", str(tmp_path), "add", "AGENTS.md"], check=True)
+    subprocess.run(["git", "-C", str(tmp_path), "commit", "-m", "docs: add badge"], check=True, capture_output=True)
+    head_sha = subprocess.check_output(
+        ["git", "-C", str(tmp_path), "rev-parse", "HEAD"], text=True
+    ).strip()
+    subprocess.run(
+        ["git", "-C", str(tmp_path), "update-ref", "refs/remotes/origin/main", head_sha],
+        check=True,
+    )
+
+    # 2. Maintainer configures noreply email & merges via GitHub web committer (noreply@github.com)
+    subprocess.run(["git", "-C", str(tmp_path), "config", "user.name", "oss-maintainer"], check=True)
+    subprocess.run(
+        ["git", "-C", str(tmp_path), "config", "user.email", "12345+oss-maintainer@users.noreply.github.com"],
+        check=True,
+    )
+    (tmp_path / "README.md").write_text("# Readme\n", encoding="utf-8")
+    subprocess.run(["git", "-C", str(tmp_path), "add", "README.md"], check=True)
+    subprocess.run(
+        [
+            "git",
+            "-C",
+            str(tmp_path),
+            "-c",
+            "user.email=noreply@github.com",
+            "commit",
+            "-m",
+            "Merge pull request #1",
+        ],
+        check=True,
+        capture_output=True,
+    )
+
+    rep = scan_workspace(
+        tmp_path,
+        ScanConfig(mode="outbound", scan_git_history=True, self_env_check=False),
+    )
+    assert [f for f in rep.findings if f.rule_id == "PRV005"] == []
+
+
