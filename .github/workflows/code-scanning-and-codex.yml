@@ -20,7 +20,7 @@ jobs:
       contents: read
       security-events: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -50,7 +50,7 @@ jobs:
       HAS_OPENAI_KEY: ${{ secrets.OPENAI_API_KEY != '' }}
       OPENAI_CODEX_MODEL: ${{ vars.OPENAI_CODEX_MODEL || 'codex-mini-latest' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
