@@ -4,6 +4,15 @@ All notable changes to `ctxwarden` will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.1] - 2026-12-21
+
+### Added
+- **GitHub Code Scanning & OpenAI Codex PR Triage**: Added native OASIS SARIF v2.1.0 upload workflow and automated Codex PR verification support.
+
+### Fixed
+- **Outbound Privacy (`PRV005` & `PRV006`)**: Allowlisted GitHub web-merge committer (`noreply@github.com`), skipped merged external PR author commits during repository self-audits, and excluded standard cloud CI runner accounts from workstation identity heuristics.
+- **Type Checking (`py310`–`py313`)**: Hardened dynamic TOML parser loading under `mypy --strict --python-version 3.10`.
+
 ## [0.1.0] - 2026-12-17
 
 ### Added

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ctxwarden"
-version = "0.1.0"
+version = "0.1.1"
 description = "Bidirectional security, privacy-leak, and context-rot firewall for AI coding agents (Codex, Claude Code, Cursor, Copilot, MCP)."
 readme = "README.md"
 license = { text = "MIT" }

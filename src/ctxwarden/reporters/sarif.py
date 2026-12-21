@@ -36,7 +36,7 @@ def _build_rule_descriptor(finding: Finding) -> dict[str, Any]:
     }
 
 
-def render_sarif_report(report: ScanReport, version: str = "0.1.0") -> str:
+def render_sarif_report(report: ScanReport, version: str = "0.1.1") -> str:
     """Render ScanReport as an OASIS SARIF v2.1.0 JSON document."""
     rules_by_id: dict[str, dict[str, Any]] = {}
     results: list[dict[str, Any]] = []

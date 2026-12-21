@@ -82,7 +82,7 @@ def handle_rpc_message(msg: dict[str, Any]) -> dict[str, Any] | None:
             "result": {
                 "protocolVersion": client_ver,
                 "capabilities": {"tools": {}},
-                "serverInfo": {"name": "ctxwarden", "version": "0.1.0"},
+                "serverInfo": {"name": "ctxwarden", "version": "0.1.1"},
             },
         }
 
