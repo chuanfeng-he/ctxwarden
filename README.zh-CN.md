@@ -9,6 +9,7 @@
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-chuanfeng-he-ctxwarden-fcbf77ca/badge.svg)](https://www.tensorblock.co/mcp/servers/github-chuanfeng-he-ctxwarden-fcbf77ca)
 
 [![ctxwarden score](assets/badge.svg)](docs/RULES.md)
+[![PyPI](https://img.shields.io/pypi/v/ctxwarden?color=3776ab&logo=pypi&logoColor=white)](https://pypi.org/project/ctxwarden/)
 [![CI](https://github.com/chuanfeng-he/ctxwarden/actions/workflows/ci.yml/badge.svg)](https://github.com/chuanfeng-he/ctxwarden/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/chuanfeng-he/ctxwarden?color=0ea5e9)](https://github.com/chuanfeng-he/ctxwarden/releases)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776ab.svg)](pyproject.toml)
