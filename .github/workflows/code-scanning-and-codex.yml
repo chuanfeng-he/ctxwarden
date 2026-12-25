@@ -12,6 +12,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: code-scanning-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   sarif-code-scanning:
     name: SARIF Security Gate (GitHub Code Scanning)
@@ -20,8 +24,8 @@ jobs:
       contents: read
       security-events: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Install ctxwarden
@@ -50,8 +54,8 @@ jobs:
       HAS_OPENAI_KEY: ${{ secrets.OPENAI_API_KEY != '' }}
       OPENAI_CODEX_MODEL: ${{ vars.OPENAI_CODEX_MODEL || 'codex-mini-latest' }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Install ctxwarden
